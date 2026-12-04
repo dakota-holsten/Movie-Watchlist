@@ -16,11 +16,14 @@ const watchlist = {
 };
 
 function saveMovies() {
-  // TODO (Step 6)
+  localStorage.setItem("watchlist-movies", JSON.stringify(watchlist.movies));
 }
 
 function loadMovies() {
-  // TODO (Step 6)
+  const saved = localStorage.getItem("watchlist-movies");
+  if (saved) {
+    watchlist.movies = JSON.parse(saved);
+  }
 }
 
 function renderMovies() {
