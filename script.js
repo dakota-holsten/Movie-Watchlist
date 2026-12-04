@@ -8,10 +8,10 @@ const emptyMessage = document.getElementById("empty-message");
 const watchlist = {
   movies: [{ title: "The Princess Bride", genre: "Adventure", watched: false }],
   toggleWatched(index) {
-    // TODO (Step 4)
+    this.movies[index].watched = !this.movies[index].watched;
   },
   removeMovie(index) {
-    // TODO (Step 4)
+    this.movies.splice(index, 1);
   }
 };
 
@@ -24,7 +24,44 @@ function loadMovies() {
 }
 
 function renderMovies() {
-  // TODO (Step 3)
+  // Clear the list so movies don't get added twice
+  movieList.innerHTML = "";
+
+  // Show the empty message only when there are no movies
+  emptyMessage.hidden = watchlist.movies.length > 0;
+
+  watchlist.movies.forEach((movie, index) => {
+    const li = document.createElement("li");
+
+    const title = document.createElement("h3");
+    title.textContent = movie.title;
+
+    const details = document.createElement("p");
+    details.textContent = `${movie.genre} · ${movie.watched ? "Watched" : "Not watched"}`;
+
+    const statusButton = document.createElement("button");
+    statusButton.type = "button";
+    statusButton.textContent = movie.watched ? "Mark Unwatched" : "Mark Watched";
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+
+    statusButton.addEventListener("click", () => {
+      watchlist.toggleWatched(index);
+      saveMovies();
+      renderMovies();
+    });
+
+    removeButton.addEventListener("click", () => {
+      watchlist.removeMovie(index);
+      saveMovies();
+      renderMovies();
+    });
+
+    li.append(title, details, statusButton, removeButton);
+    movieList.append(li);
+  });
 }
 
 form.addEventListener("submit", (event) => {
