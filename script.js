@@ -65,7 +65,29 @@ function renderMovies() {
 }
 
 form.addEventListener("submit", (event) => {
-  // TODO (Step 5)
+  event.preventDefault();
+
+  const title = titleInput.value.trim();
+  const genre = genreSelect.value;
+
+  if (title === "") {
+    message.textContent = "Please enter a movie title.";
+    return;
+  }
+
+  if (genre === "") {
+    message.textContent = "Please choose a genre.";
+    return;
+  }
+
+  watchlist.movies.push({ title: title, genre: genre, watched: false });
+
+  message.textContent = "";
+  form.reset();
+  titleInput.focus();
+
+  saveMovies();
+  renderMovies();
 });
 
 loadMovies();
