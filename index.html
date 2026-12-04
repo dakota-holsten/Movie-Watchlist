@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Movie Watchlist</h1>
+
+    <form id="movie-form">
+        <label for="movie-title">Title</label>
+        <input type="text" id="movie-title" placeholder="Enter movie title">
+
+        <label for="movie-genre">Genre</label>
+        <select id="movie-genre">
+            <option value="">Choose a genre</option>
+            <option value="action">Action</option>
+            <option value="comedy">Comedy</option>
+            <option value="drama">Drama</option>
+            <option value="horror">Horror</option>
+        </select>
+
+        <button type="submit">Add Movie</button>
+    </form>
+
+    <p id="form-message"></p>
+
+    <ul id="movie-list"></ul>
+    <p id="empty-message">Your watchlist is empty.</p>
+</body>
+</html>
