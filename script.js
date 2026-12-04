@@ -6,7 +6,7 @@ const movieList = document.getElementById("movie-list");
 const emptyMessage = document.getElementById("empty-message");
 
 const watchlist = {
-  movies: [{ title: "The Princess Bride", genre: "Adventure", watched: false }],
+  movies: [],
   toggleWatched(index) {
     this.movies[index].watched = !this.movies[index].watched;
   },
